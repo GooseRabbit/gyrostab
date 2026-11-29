@@ -61,10 +61,11 @@ int main()
     assert(!config.imu.accelerometerDlpfEnabled);
     assert(!config.imu.gyroscopeDlpfEnabled);
 
-    // Физическая ось и базис монтажа остаются незаданными.
+    // Выбрана одна управляемая ось +Y в системе координат IMU.
     assert(config.controlAxis.axisInSensorFrame.x == 0.0f);
-    assert(config.controlAxis.axisInSensorFrame.y == 0.0f);
+    assert(config.controlAxis.axisInSensorFrame.y == 1.0f);
     assert(config.controlAxis.axisInSensorFrame.z == 0.0f);
+    assert(config.controlAxisConfigured);
     assert(config.mounting.platformXInSensorFrame.x == 0.0f);
     assert(config.mounting.platformXInSensorFrame.y == 0.0f);
     assert(config.mounting.platformXInSensorFrame.z == 0.0f);
@@ -90,9 +91,8 @@ int main()
     assert(config.timing.maximumOrientationAgeUs == 0U);
     assert(config.timing.maximumControlDeltaUs == 0U);
 
-    // Все группы, требующие измерения/подтверждения, явно помечены не настроенными.
+    // Остальные группы, требующие измерения/подтверждения, не настроены.
     assert(!config.imuSettingsConfigured);
-    assert(!config.controlAxisConfigured);
     assert(!config.mountingConfigured);
     assert(!config.servoParametersConfigured);
     assert(!config.controlParametersConfigured);
@@ -107,6 +107,10 @@ int main()
     assert(config.control.proportionalGainUsPerRad == 0.0f);
     assert(config.servo.centerPulseUs == 0);
     assert(config.board.pinsVerified);
+    assert(config.controlAxis.axisInSensorFrame.x == 0.0f);
+    assert(config.controlAxis.axisInSensorFrame.y == 1.0f);
+    assert(config.controlAxis.axisInSensorFrame.z == 0.0f);
+    assert(config.controlAxisConfigured);
 
     std::puts("loadDefaultConfig tests passed");
     return 0;

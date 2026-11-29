@@ -68,8 +68,11 @@ void testDefaultProfileIsNotReadyForUse()
     gyrostab::loadDefaultConfig(config);
     assert(!gyrostab::validateConfig(config));
     assert(config.board.pinsVerified);
+    assert(config.controlAxis.axisInSensorFrame.x == 0.0f);
+    assert(config.controlAxis.axisInSensorFrame.y == 1.0f);
+    assert(config.controlAxis.axisInSensorFrame.z == 0.0f);
+    assert(config.controlAxisConfigured);
     assert(!config.imuSettingsConfigured);
-    assert(!config.controlAxisConfigured);
     assert(!config.mountingConfigured);
     assert(!config.servoParametersConfigured);
     assert(!config.controlParametersConfigured);

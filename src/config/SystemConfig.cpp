@@ -68,8 +68,8 @@ bool isValidAgeLimit(uint32_t maximumAgeUs)
 
 void loadDefaultConfig(SystemConfig& config)
 {
-    // Сначала создаём полностью обнулённый снимок: неподтверждённые
-    // настройки остаются placeholders и не должны использоваться как рабочие.
+    // Сначала обнуляем профиль: неподтверждённые группы остаются placeholders.
+    // Единственное исключение — выбранная ось Y из прежнего рабочего направления.
     SystemConfig candidate = {};
 
     // Подтверждённая пользователем распайка текущего ESP32:
@@ -81,6 +81,12 @@ void loadDefaultConfig(SystemConfig& config)
     candidate.board.imuChipSelectPin = 5;
     candidate.board.servoSignalPin = 25;
     candidate.board.pinsVerified = true;
+
+    // Единственная управляемая ось: +Y в системе координат IMU.
+    // Старый скетч использовал AXIS_B={0, 1, 0}; пользователь подтвердил,
+    // что прежняя реализация хотя бы двигалась в правильном направлении.
+    candidate.controlAxis.axisInSensorFrame = {0.0f, 1.0f, 0.0f};
+    candidate.controlAxisConfigured = true;
 
     // Только после полной подготовки заменяем переданную конфигурацию.
     config = candidate;
